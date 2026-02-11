@@ -1,0 +1,424 @@
+package com.google.crypto.tink.shaded.protobuf;
+
+import androidx.datastore.preferences.protobuf.C0520j;
+import java.io.IOException;
+import java.util.Arrays;
+
+/* renamed from: com.google.crypto.tink.shaded.protobuf.i  reason: case insensitive filesystem */
+public final class C2155i extends C0520j {
+
+    /* renamed from: c  reason: collision with root package name */
+    public final byte[] f18731c;
+
+    /* renamed from: d  reason: collision with root package name */
+    public int f18732d;
+
+    /* renamed from: e  reason: collision with root package name */
+    public int f18733e;
+
+    /* renamed from: f  reason: collision with root package name */
+    public int f18734f;
+
+    /* renamed from: g  reason: collision with root package name */
+    public final int f18735g;
+
+    /* renamed from: h  reason: collision with root package name */
+    public int f18736h;
+
+    /* renamed from: i  reason: collision with root package name */
+    public int f18737i = Integer.MAX_VALUE;
+
+    public C2155i(byte[] bArr, int i6, int i7, boolean z3) {
+        this.f18731c = bArr;
+        this.f18732d = i7 + i6;
+        this.f18734f = i6;
+        this.f18735g = i6;
+    }
+
+    public final long A() {
+        return g0();
+    }
+
+    public final void a(int i6) {
+        if (this.f18736h != i6) {
+            throw new IOException("Protocol message end-group tag did not match expected tag.");
+        }
+    }
+
+    public final int d() {
+        return this.f18734f - this.f18735g;
+    }
+
+    public final int d0() {
+        int i6 = this.f18734f;
+        if (this.f18732d - i6 >= 4) {
+            this.f18734f = i6 + 4;
+            byte[] bArr = this.f18731c;
+            return ((bArr[i6 + 3] & 255) << 24) | (bArr[i6] & 255) | ((bArr[i6 + 1] & 255) << 8) | ((bArr[i6 + 2] & 255) << 16);
+        }
+        throw B.g();
+    }
+
+    public final boolean e() {
+        if (this.f18734f == this.f18732d) {
+            return true;
+        }
+        return false;
+    }
+
+    public final long e0() {
+        int i6 = this.f18734f;
+        if (this.f18732d - i6 >= 8) {
+            this.f18734f = i6 + 8;
+            byte[] bArr = this.f18731c;
+            return ((((long) bArr[i6 + 7]) & 255) << 56) | (((long) bArr[i6]) & 255) | ((((long) bArr[i6 + 1]) & 255) << 8) | ((((long) bArr[i6 + 2]) & 255) << 16) | ((((long) bArr[i6 + 3]) & 255) << 24) | ((((long) bArr[i6 + 4]) & 255) << 32) | ((((long) bArr[i6 + 5]) & 255) << 40) | ((((long) bArr[i6 + 6]) & 255) << 48);
+        }
+        throw B.g();
+    }
+
+    public final int f0() {
+        byte b6;
+        byte b7;
+        int i6 = this.f18734f;
+        int i7 = this.f18732d;
+        if (i7 != i6) {
+            int i8 = i6 + 1;
+            byte[] bArr = this.f18731c;
+            byte b8 = bArr[i6];
+            if (b8 >= 0) {
+                this.f18734f = i8;
+                return b8;
+            } else if (i7 - i8 >= 9) {
+                int i9 = i6 + 2;
+                byte b9 = (bArr[i8] << 7) ^ b8;
+                if (b9 < 0) {
+                    b6 = b9 ^ Byte.MIN_VALUE;
+                } else {
+                    int i10 = i6 + 3;
+                    byte b10 = (bArr[i9] << 14) ^ b9;
+                    if (b10 >= 0) {
+                        b7 = b10 ^ 16256;
+                    } else {
+                        int i11 = i6 + 4;
+                        byte b11 = b10 ^ (bArr[i10] << 21);
+                        if (b11 < 0) {
+                            b6 = -2080896 ^ b11;
+                        } else {
+                            i10 = i6 + 5;
+                            byte b12 = bArr[i11];
+                            byte b13 = (b11 ^ (b12 << 28)) ^ 266354560;
+                            if (b12 < 0) {
+                                i11 = i6 + 6;
+                                if (bArr[i10] < 0) {
+                                    i10 = i6 + 7;
+                                    if (bArr[i11] < 0) {
+                                        i11 = i6 + 8;
+                                        if (bArr[i10] < 0) {
+                                            i10 = i6 + 9;
+                                            if (bArr[i11] < 0) {
+                                                int i12 = i6 + 10;
+                                                if (bArr[i10] >= 0) {
+                                                    byte b14 = b13;
+                                                    i9 = i12;
+                                                    b6 = b14;
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                                b6 = b13;
+                            }
+                            b7 = b13;
+                        }
+                        i9 = i11;
+                    }
+                    i9 = i10;
+                }
+                this.f18734f = i9;
+                return b6;
+            }
+        }
+        return (int) h0();
+    }
+
+    public final void g(int i6) {
+        this.f18737i = i6;
+        i0();
+    }
+
+    public final long g0() {
+        long j;
+        long j5;
+        long j6;
+        long j7;
+        int i6 = this.f18734f;
+        int i7 = this.f18732d;
+        if (i7 != i6) {
+            int i8 = i6 + 1;
+            byte[] bArr = this.f18731c;
+            byte b6 = bArr[i6];
+            if (b6 >= 0) {
+                this.f18734f = i8;
+                return (long) b6;
+            } else if (i7 - i8 >= 9) {
+                int i9 = i6 + 2;
+                byte b7 = (bArr[i8] << 7) ^ b6;
+                if (b7 < 0) {
+                    j = (long) (b7 ^ Byte.MIN_VALUE);
+                } else {
+                    int i10 = i6 + 3;
+                    byte b8 = (bArr[i9] << 14) ^ b7;
+                    if (b8 >= 0) {
+                        j = (long) (b8 ^ 16256);
+                        i9 = i10;
+                    } else {
+                        int i11 = i6 + 4;
+                        byte b9 = b8 ^ (bArr[i10] << 21);
+                        if (b9 < 0) {
+                            j7 = (long) (-2080896 ^ b9);
+                        } else {
+                            long j8 = (long) b9;
+                            int i12 = i6 + 5;
+                            long j9 = j8 ^ (((long) bArr[i11]) << 28);
+                            if (j9 >= 0) {
+                                j6 = 266354560;
+                            } else {
+                                i11 = i6 + 6;
+                                long j10 = j9 ^ (((long) bArr[i12]) << 35);
+                                if (j10 < 0) {
+                                    j5 = -34093383808L;
+                                } else {
+                                    i12 = i6 + 7;
+                                    j9 = j10 ^ (((long) bArr[i11]) << 42);
+                                    if (j9 >= 0) {
+                                        j6 = 4363953127296L;
+                                    } else {
+                                        i11 = i6 + 8;
+                                        j10 = j9 ^ (((long) bArr[i12]) << 49);
+                                        if (j10 < 0) {
+                                            j5 = -558586000294016L;
+                                        } else {
+                                            i9 = i6 + 9;
+                                            long j11 = (j10 ^ (((long) bArr[i11]) << 56)) ^ 71499008037633920L;
+                                            if (j11 < 0) {
+                                                int i13 = i6 + 10;
+                                                if (((long) bArr[i9]) >= 0) {
+                                                    i9 = i13;
+                                                }
+                                            }
+                                            j = j11;
+                                        }
+                                    }
+                                }
+                                j7 = j5 ^ j10;
+                            }
+                            j = j6 ^ j9;
+                        }
+                        i9 = i11;
+                        j = j7;
+                    }
+                }
+                this.f18734f = i9;
+                return j;
+            }
+        }
+        return h0();
+    }
+
+    public final int h(int i6) {
+        if (i6 >= 0) {
+            int d6 = d() + i6;
+            if (d6 >= 0) {
+                int i7 = this.f18737i;
+                if (d6 <= i7) {
+                    this.f18737i = d6;
+                    i0();
+                    return i7;
+                }
+                throw B.g();
+            }
+            throw new IOException("Protocol message was too large.  May be malicious.  Use CodedInputStream.setSizeLimit() to increase the size limit. If reading multiple messages, consider resetting the counter between each message using CodedInputStream.resetSizeCounter().");
+        }
+        throw B.e();
+    }
+
+    public final long h0() {
+        long j = 0;
+        int i6 = 0;
+        while (i6 < 64) {
+            int i7 = this.f18734f;
+            if (i7 != this.f18732d) {
+                this.f18734f = i7 + 1;
+                byte b6 = this.f18731c[i7];
+                j |= ((long) (b6 & Byte.MAX_VALUE)) << i6;
+                if ((b6 & 128) == 0) {
+                    return j;
+                }
+                i6 += 7;
+            } else {
+                throw B.g();
+            }
+        }
+        throw B.d();
+    }
+
+    public final boolean i() {
+        if (g0() != 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void i0() {
+        int i6 = this.f18732d + this.f18733e;
+        this.f18732d = i6;
+        int i7 = i6 - this.f18735g;
+        int i8 = this.f18737i;
+        if (i7 > i8) {
+            int i9 = i7 - i8;
+            this.f18733e = i9;
+            this.f18732d = i6 - i9;
+            return;
+        }
+        this.f18733e = 0;
+    }
+
+    public final C2153g k() {
+        byte[] bArr;
+        int f02 = f0();
+        byte[] bArr2 = this.f18731c;
+        if (f02 > 0) {
+            int i6 = this.f18732d;
+            int i7 = this.f18734f;
+            if (f02 <= i6 - i7) {
+                C2153g f6 = C2154h.f(bArr2, i7, f02);
+                this.f18734f += f02;
+                return f6;
+            }
+        }
+        if (f02 == 0) {
+            return C2154h.f18727s;
+        }
+        if (f02 > 0) {
+            int i8 = this.f18732d;
+            int i9 = this.f18734f;
+            if (f02 <= i8 - i9) {
+                int i10 = f02 + i9;
+                this.f18734f = i10;
+                bArr = Arrays.copyOfRange(bArr2, i9, i10);
+                C2153g gVar = C2154h.f18727s;
+                return new C2153g(bArr);
+            }
+        }
+        if (f02 > 0) {
+            throw B.g();
+        } else if (f02 == 0) {
+            bArr = C2171z.f18770b;
+            C2153g gVar2 = C2154h.f18727s;
+            return new C2153g(bArr);
+        } else {
+            throw B.e();
+        }
+    }
+
+    public final double l() {
+        return Double.longBitsToDouble(e0());
+    }
+
+    public final int m() {
+        return f0();
+    }
+
+    public final int n() {
+        return d0();
+    }
+
+    public final long o() {
+        return e0();
+    }
+
+    public final float p() {
+        return Float.intBitsToFloat(d0());
+    }
+
+    public final int q() {
+        return f0();
+    }
+
+    public final long r() {
+        return g0();
+    }
+
+    public final int s() {
+        return d0();
+    }
+
+    public final long t() {
+        return e0();
+    }
+
+    public final int u() {
+        return C0520j.b(f0());
+    }
+
+    public final long v() {
+        return C0520j.c(g0());
+    }
+
+    public final String w() {
+        int f02 = f0();
+        if (f02 > 0) {
+            int i6 = this.f18732d;
+            int i7 = this.f18734f;
+            if (f02 <= i6 - i7) {
+                String str = new String(this.f18731c, i7, f02, C2171z.f18769a);
+                this.f18734f += f02;
+                return str;
+            }
+        }
+        if (f02 == 0) {
+            return "";
+        }
+        if (f02 < 0) {
+            throw B.e();
+        }
+        throw B.g();
+    }
+
+    public final String x() {
+        int f02 = f0();
+        if (f02 > 0) {
+            int i6 = this.f18732d;
+            int i7 = this.f18734f;
+            if (f02 <= i6 - i7) {
+                String b6 = j0.f18745a.b(this.f18731c, i7, f02);
+                this.f18734f += f02;
+                return b6;
+            }
+        }
+        if (f02 == 0) {
+            return "";
+        }
+        if (f02 <= 0) {
+            throw B.e();
+        }
+        throw B.g();
+    }
+
+    public final int y() {
+        if (e()) {
+            this.f18736h = 0;
+            return 0;
+        }
+        int f02 = f0();
+        this.f18736h = f02;
+        if ((f02 >>> 3) != 0) {
+            return f02;
+        }
+        throw B.a();
+    }
+
+    public final int z() {
+        return f0();
+    }
+}

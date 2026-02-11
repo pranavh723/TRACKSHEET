@@ -1,0 +1,9 @@
+package com.google.android.gms.internal.measurement;
+
+/* renamed from: com.google.android.gms.internal.measurement.u1  reason: case insensitive filesystem */
+public final class C2119u1 extends C2061i2 {
+    public final void h(int i6) {
+        b();
+        ((C2124v1) this.f18457s).s(i6);
+    }
+}

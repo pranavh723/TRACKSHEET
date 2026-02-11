@@ -1,0 +1,62 @@
+package com.google.android.gms.internal.ads;
+
+import v.C2717e;
+
+public final class P6 extends C1942yB {
+    public static final int zza = 1;
+    public static final int zzb = 2;
+    private static final P6 zzc;
+    private static volatile VB zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+
+    /* JADX WARNING: type inference failed for: r0v0, types: [com.google.android.gms.internal.ads.P6, com.google.android.gms.internal.ads.yB] */
+    static {
+        ? yBVar = new C1942yB();
+        zzc = yBVar;
+        C1942yB.k(P6.class, yBVar);
+    }
+
+    /* JADX WARNING: type inference failed for: r3v14, types: [java.lang.Object, com.google.android.gms.internal.ads.VB] */
+    public final Object s(int i6, C1942yB yBVar) {
+        VB vb;
+        int d6 = C2717e.d(i6);
+        if (d6 == 0) {
+            return (byte) 1;
+        }
+        if (d6 == 2) {
+            return new C0888aC(zzc, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001", new Object[]{"zze", "zzf", "zzg"});
+        } else if (d6 == 3) {
+            return new C1942yB();
+        } else {
+            if (d6 == 4) {
+                return new C1854wB(zzc);
+            }
+            if (d6 == 5) {
+                return zzc;
+            }
+            if (d6 == 6) {
+                VB vb2 = zzd;
+                if (vb2 != null) {
+                    return vb2;
+                }
+                synchronized (P6.class) {
+                    try {
+                        VB vb3 = zzd;
+                        vb = vb3;
+                        if (vb3 == null) {
+                            ? obj = new Object();
+                            zzd = obj;
+                            vb = obj;
+                        }
+                    } catch (Throwable th) {
+                        throw th;
+                    }
+                }
+                return vb;
+            }
+            throw null;
+        }
+    }
+}

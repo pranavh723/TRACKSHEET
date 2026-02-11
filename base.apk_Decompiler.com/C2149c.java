@@ -1,0 +1,40 @@
+package com.google.crypto.tink.shaded.protobuf;
+
+/* renamed from: com.google.crypto.tink.shaded.protobuf.c  reason: case insensitive filesystem */
+public abstract class C2149c {
+
+    /* renamed from: a  reason: collision with root package name */
+    public static final Class f18712a;
+
+    /* renamed from: b  reason: collision with root package name */
+    public static final boolean f18713b;
+
+    static {
+        Class<?> cls;
+        boolean z3;
+        Class<?> cls2 = null;
+        try {
+            cls = Class.forName("libcore.io.Memory");
+        } catch (Throwable unused) {
+            cls = null;
+        }
+        f18712a = cls;
+        try {
+            cls2 = Class.forName("org.robolectric.Robolectric");
+        } catch (Throwable unused2) {
+        }
+        if (cls2 != null) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        f18713b = z3;
+    }
+
+    public static boolean a() {
+        if (f18712a == null || f18713b) {
+            return false;
+        }
+        return true;
+    }
+}
